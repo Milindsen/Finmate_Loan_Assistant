@@ -1,5 +1,7 @@
 # FinMate 2.0
 
+[Open the live FinMate prototype](https://finmate-loan-workspace.vercel.app/) to try a fictional loan application and explore the operations dashboard.
+
 FinMate is a fictional personal-loan workspace based on Team Destiny's original FinMate project. A visitor can select a sample applicant, compare loan terms, complete a simulated verification, receive an explained decision and download a demonstration letter after approval. An assistant explains the journey. The operations dashboard measures how applications move through it.
 
 ## Local setup
