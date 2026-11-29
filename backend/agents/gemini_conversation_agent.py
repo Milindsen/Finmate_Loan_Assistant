@@ -8,7 +8,7 @@ import requests
 class GeminiConversationAgent:
     def __init__(self):
         self.api_key = os.getenv("GEMINI_API_KEY") if os.getenv("ENABLE_LIVE_GEMINI", "false").lower() == "true" else None
-        self.model = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
+        self.model = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
 
     def generate(self, instruction, data):
         if not self.api_key or not re.fullmatch(r"[A-Za-z0-9._-]+",self.model):
