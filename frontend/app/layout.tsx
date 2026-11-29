@@ -1,44 +1,10 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { GeistSans } from "geist/font/sans";
+import { GeistMono } from "geist/font/mono";
+import { Navigation } from "./components/navigation";
 import "./globals.css";
-import Sidebar from "./components/Sidebar";
-import { ClerkProvider } from "@clerk/nextjs";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
-export const metadata: Metadata = {
-  title: "FinMate - Financial Assistant",
-  description: "AI-powered financial assistant for instant loans",
-};
-
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
-  return (
-    <ClerkProvider>
-      <html lang="en" suppressHydrationWarning>
-        <body
-          className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-          suppressHydrationWarning
-        >
-          <div className="flex">
-            <Sidebar />
-            <main className="flex-1">
-              {children}
-            </main>
-          </div>
-        </body>
-      </html>
-    </ClerkProvider>
-  );
+export const metadata: Metadata = { title: "FinMate — Loan workspace", description: "Explore fictional loan applications, repayment plans and lending operations." };
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return <html lang="en" className={GeistSans.variable + " " + GeistMono.variable}><body><a className="skip" href="#main">Skip to content</a><Navigation/><main id="main">{children}</main><footer className="foot"><span>FinMate</span><span>Fictional lending workspace · All amounts in INR</span></footer></body></html>;
 }
